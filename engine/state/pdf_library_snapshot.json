@@ -225,14 +225,14 @@
     },
     {
       "id": "1Gx95kkyGMiKwG-y2qP1h7_4fD1eyaU7_",
-      "title": "Building Agentic AI Systems (Second Edition)",
-      "author": "Anjanava Biswas & Wrick Talukdar",
+      "title": "Building Agentic AI Systems (Apress)",
+      "author": "Abhishek Raj Permani & Jithin Jude Paul",
       "folder": "/",
       "filename": "building-agentic-ai-systems-engineering-deployment-2nd.pdf",
       "added_at": "2026-12-31 12:05:09 AM",
       "createdTime": "2026-12-08T19:19:55.879Z",
       "drive_added_at": "2026-12-09 01:19:55 AM",
-      "synced_at": "2026-12-31 12:05:09 AM",
+      "synced_at": "2026-12-31 11:31:00 PM",
       "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
@@ -245,13 +245,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned (New Edition)",
       "html_used_in_notes": [
         "0.1",
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_sync_status": "— Planned (New Edition)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI"
     },
@@ -601,26 +601,26 @@
     },
     {
       "id": "1QYODXKD9Jt6osO8RyVJLdZrP7zEA0y6X",
-      "title": "agentic graphrag integrating graphs enterprise ai",
-      "author": "—",
+      "title": "Agentic GraphRAG",
+      "author": "Anthony Alcaraz & Sam Julien",
       "folder": "2.GENERATIVE AI/RAG",
       "filename": "agentic-graphrag-integrating-graphs-enterprise-ai.pdf",
       "createdTime": "2026-12-30T02:32:52.000Z",
       "drive_added_at": "2026-12-30 08:32:52 AM",
-      "synced_at": "2026-12-31 11:26:49 PM",
+      "synced_at": "2026-12-31 11:31:00 PM",
       "added_at": "2026-12-31 11:26:49 PM",
-      "in_sheet": false,
-      "category": "Generative AI",
+      "in_sheet": true,
+      "category": "Agentic AI / GraphRAG",
       "top_category": "Generative AI",
       "related_written_notes": [],
       "used_in_notes": [],
       "missing_from_notes": [],
-      "note_sync_status": "— Planned Only",
+      "note_sync_status": "— Planned (Sub-topic)",
       "html_used_in_notes": [],
       "html_missing_from_notes": [],
-      "html_sync_status": "— Planned Only",
+      "html_sync_status": "— Planned (Sub-topic)",
       "subject": "Artificial Intelligence",
-      "subsection": "Generative AI"
+      "subsection": "Agentic AI / GraphRAG"
     },
     {
       "id": "1boVtZl9h4Fbp2vFlXhHxO7HImuQOR3JN",
@@ -711,15 +711,15 @@
     },
     {
       "id": "1N8pLhin-qsMWgckx0x6eW942yhYSHClF",
-      "title": "Building Agentic AI Systems....",
-      "author": "—",
+      "title": "Building Agentic AI Systems (Apress)",
+      "author": "Abhishek Raj Permani & Jithin Jude Paul",
       "folder": "/",
       "filename": "Building Agentic AI Systems.....pdf",
       "createdTime": "2026-12-31T17:04:43.821Z",
       "drive_added_at": "2026-12-31 11:04:43 PM",
-      "synced_at": "2026-12-31 11:26:49 PM",
+      "synced_at": "2026-12-31 11:31:00 PM",
       "added_at": "2026-12-31 11:26:49 PM",
-      "in_sheet": false,
+      "in_sheet": true,
       "category": "Agentic AI",
       "top_category": "Agentic AI",
       "related_written_notes": [
@@ -731,13 +731,13 @@
         "0.2"
       ],
       "missing_from_notes": [],
-      "note_sync_status": "✓ Synced (0.1, 0.2)",
+      "note_sync_status": "— Planned (New Edition)",
       "html_used_in_notes": [
         "0.1",
         "0.2"
       ],
       "html_missing_from_notes": [],
-      "html_sync_status": "✓ Synced (0.1, 0.2)",
+      "html_sync_status": "— Planned (New Edition)",
       "subject": "Artificial Intelligence",
       "subsection": "Agentic AI"
     }
