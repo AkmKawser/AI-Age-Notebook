@@ -2980,7 +2980,8 @@ class WatcherControlApp:
         self.scan_output_box.configure(state="normal")
         self.scan_output_box.delete("1.0", "end")
         self.scan_output_box.configure(state="disabled")
-        self._set_toast("Cleared Scan output panel.", "#0369A1")
+        if hasattr(self, "toast_var"):
+            self.toast_var.set("Cleared Scan output panel.")
 
     def _set_scan_panel(self, state: str, title: str, subtitle: str, body_lines: list[str], fix_items: list[tuple[str, str]] | None = None) -> None:
         """Update the dedicated clean Scan Status tab with per-item Copy Fix buttons."""

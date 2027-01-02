@@ -183,6 +183,7 @@ def main() -> int:
     ap.add_argument("--xlsx", required=True, help="Path to exported .xlsx workbook")
     ap.add_argument("--sheet", choices=["ai", "dev"], required=True, help="Which Master Sheet to audit")
     ap.add_argument("--fix", action="store_true", help="Auto-heal detected format drift via gsheets mutate raw-batch")
+    ap.add_argument("--emit-fix", help="Write raw-batch JSON fix payload to this file path (for bare gsheets CLI)")
     args = ap.parse_args()
 
     res = audit_xlsx(args.xlsx, args.sheet)
@@ -190,6 +191,11 @@ def main() -> int:
     print(f"SHEET_FORMAT_AUDIT ({args.sheet}): {len(issues)} issue(s) found.")
     for item in issues[:30]:
         print(f"  [{item['tab']} R{item['row']}] {item['kind']}: {item['detail']}")
+
+    if args.emit_fix and res["fix_requests"]:
+        Path(args.emit_fix).write_text(json.dumps({"requests": res["fix_requests"]}), encoding="utf-8")
+        print(f"EMITTED_FIX_JSON: {args.emit_fix} ({len(res['fix_requests'])} request(s))")
+        return 0
 
     if args.fix and res["fix_requests"]:
         cfg = SHEET_REGISTRY[args.sheet]

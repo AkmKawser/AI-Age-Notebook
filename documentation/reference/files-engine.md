@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1667 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1668 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -285,6 +285,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `alex_xu_diagrams.cpython-314.pyc` | File: Alex xu diagrams.cpython 314 | Kept with this topic |
 | `alex_xu_patterns.cpython-314.pyc` | File: Alex xu patterns.cpython 314 | Kept with this topic |
 | `audit_rendering.cpython-314.pyc` | File: Audit rendering.cpython 314 | Kept with this topic |
+| `audit_sheet_formatting.cpython-314.pyc` | File: Audit sheet formatting.cpython 314 | Kept with this topic |
 | `build_standards_changelog.cpython-314.pyc` | File: Build standards changelog.cpython 314 | Kept with this topic |
 | `convert_all_svgs_to_gif.cpython-314.pyc` | File: Convert all svgs to gif.cpython 314 | Kept with this topic |
 | `create_diagram_script.cpython-314.pyc` | File: Create diagram script.cpython 314 | Kept with this topic |
