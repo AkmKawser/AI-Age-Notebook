@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON config & schema files
+        run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          files = [
+              Path("multi_agent/config.json"),
+              *sorted(Path("multi_agent/schemas").glob("*.schema.json")),
+              *sorted(Path("multi_agent/evals").glob("*.json")),
+              *sorted(Path("engine/subjects").glob("*.json")),
+          ]
+          assert files, "No JSON config/schema files found"
+          for p in files:
+              json.loads(p.read_text(encoding="utf-8-sig"))
+              print(f"OK JSON: {p}")
+          EOF
+
+      - name: Compile-check core Python tooling
+        run: |
+          python -m py_compile \
+            engine/scripts/validate_handoff.py \
+            engine/scripts/pipeline_state.py \
+            engine/scripts/run_golden_evals.py \
+            engine/scripts/google_api_retry.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s engine/scripts -p "test_*.py" -v
+
+      - name: Run golden regression eval suite
+        run: python engine/scripts/run_golden_evals.py --ci

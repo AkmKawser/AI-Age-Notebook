@@ -1,0 +1,11 @@
+# Core runtime dependencies for Multi-Agent-Notebook (Python 3.11+)
+# Unit tests and schema/checkpoint/eval tooling use only the Python standard library.
+
+python-docx>=1.2.0
+python-pptx>=1.0.2
+Pillow>=10.0.0
+pypdf>=6.0.0
+playwright>=1.50.0
+
+# Optional: SVG raster-to-vector tracing (used by diagram conversion helpers)
+# vtracer>=0.6.11

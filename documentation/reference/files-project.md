@@ -1,6 +1,6 @@
 # Project files (rules, documentation, architecture, chat, settings)
 
-64 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+71 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `(repository root)/`
 
@@ -12,6 +12,7 @@ Project-wide files.
 | `AGENTS.md` | Instructions every AI agent follows in this repository | Read at the start of each session by Claude Code, Antigravity and other agents |
 | `CLAUDE.md` | Points Claude Code to AGENTS.md | Lets Claude Code load the shared instructions |
 | `README.md` | The project's front page: what it is, how it is laid out, the watchers | First page a visitor reads on GitHub |
+| `requirements.txt` | File: Requirements | Kept with this topic |
 
 ## `.agents/`
 
@@ -24,6 +25,12 @@ Project-wide files.
 | File | Purpose | Use case |
 |---|---|---|
 | `settings.json` | Claude Code settings and hooks for this repository | Runs the rules gate and live updates automatically |
+
+## `.github/workflows/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `ci.yml` | File: Ci | Kept with this topic |
 
 ## `apps/`
 
@@ -140,11 +147,21 @@ Guides about the project.
 | `05_rules_auditor.md` | Note: 05 rules auditor | Read for this topic |
 | `06_cloud_publisher.md` | Note: 06 cloud publisher | Read for this topic |
 
+## `multi_agent/evals/`
+
+| File | Purpose | Use case |
+|---|---|---|
+| `golden_cases.json` | Data or settings: Golden cases | Read by the script of the same area |
+
 ## `multi_agent/schemas/`
 
 | File | Purpose | Use case |
 |---|---|---|
+| `audit_report.schema.json` | Data or settings: Audit report.schema | Read by the script of the same area |
 | `handoff_contract.md` | Note: Handoff contract | Read for this topic |
+| `note_draft.schema.json` | Data or settings: Note draft.schema | Read by the script of the same area |
+| `publish_receipt.schema.json` | Data or settings: Publish receipt.schema | Read by the script of the same area |
+| `research_bundle.schema.json` | Data or settings: Research bundle.schema | Read by the script of the same area |
 
 ## `rules/`
 

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audit_report.schema.json",
+  "title": "Agent 05 -> Orchestrator Audit Report",
+  "type": "object",
+  "required": [
+    "trace_id",
+    "topic_code",
+    "verdict",
+    "fresher_cold_read_pass",
+    "unexplained_terms_found",
+    "repetition_or_count_issues",
+    "section5_real_code",
+    "std_hash",
+    "issues"
+  ],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 4 },
+    "topic_code": { "type": "string", "minLength": 1 },
+    "verdict": { "type": "string", "enum": ["PASS", "FAIL"] },
+    "fresher_cold_read_pass": { "type": "boolean" },
+    "fresher_summary": { "type": "string" },
+    "unexplained_terms_found": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "repetition_or_count_issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "section5_real_code": { "type": "boolean" },
+    "html_deck_bbox_pass": { "type": "boolean" },
+    "rules_hash": { "type": "string" },
+    "std_hash": { "type": "string", "minLength": 4 },
+    "checked_count": { "type": "integer", "minimum": 1 },
+    "issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

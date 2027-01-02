@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "note_draft.schema.json",
+  "title": "Agent 03 -> Agent 04 Note Draft Handoff",
+  "type": "object",
+  "required": [
+    "trace_id",
+    "topic_code",
+    "title",
+    "note_type",
+    "docx_path",
+    "steps_present",
+    "inline_source_tags_count"
+  ],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 4 },
+    "topic_code": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 3 },
+    "note_type": {
+      "type": "string",
+      "enum": [
+        "Concept",
+        "Concept + Comparison",
+        "Catalog",
+        "Pattern",
+        "Walkthrough"
+      ]
+    },
+    "docx_path": { "type": "string", "minLength": 3 },
+    "steps_present": {
+      "type": "array",
+      "minItems": 9,
+      "items": { "type": "integer", "minimum": 0, "maximum": 8 }
+    },
+    "inline_source_tags_count": { "type": "integer", "minimum": 0 },
+    "has_runnable_example": { "type": "boolean" },
+    "html_deck_path": { "type": "string" }
+  },
+  "additionalProperties": true
+}

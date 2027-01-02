@@ -1,6 +1,6 @@
 # Engine (scripts, note sources, diagram style)
 
-1669 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
+1681 files. Written by `engine/scripts/watch_documentation.py`; do not edit.
 
 ## `engine/`
 
@@ -234,6 +234,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `google_api_retry.py` | Reusable Google CLI wrapper with automatic rate-limit retry, jitter, and polite pacing. | Run or imported by the note tools |
 | `ingest_universal_source.py` | Layer 1 — Universal Source Ingestion Engine (Rules 129, 141, 142, 143). | Run or imported by the note tools |
 | `note_learning.py` | Rule 118: a note must teach everything on its learning list. | Run or imported by the note tools |
+| `pipeline_state.py` | Lightweight per-note checkpoint state machine, trace logger, and token/cost tracker. | Run or imported by the note tools |
 | `prepare_doc_for_sync.py` | engine/scripts/prepare_doc_for_sync.py Automated Document Preparation & Ultra 4K HD Vector Diagram Compiler Engine | Run or imported by the note tools |
 | `pro_c4_diagrams.py` | Pro C4-Plus diagram builder — the default vector diagram library for Multi-Agent-Notebook (Rule 113). | Run or imported by the note tools |
 | `refactor_rich_chapters.py` | refactor_rich_chapters.py | Run or imported by the note tools |
@@ -243,6 +244,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `render_cartoon_movie.py` | Rule 152 Reusable Cartoon Movie Engine (Tier 3 Playwright Layered Vector Scenes, 2560x1440). | Run to turn drawings into images |
 | `route_books.py` | engine/scripts/route_books.py Scans Multi-Agent-Notebook/Ingestion/Random/ for newly uploaded files, lists valid topics/**/Data_Ingestion/&lt;Channel> targets for HITL selection, and routes the chosen file into its targe | Run or imported by the note tools |
 | `rules_checklist.py` | One entry for EVERY rule in rules/universal_rules.md, plus the deep content checks of a Concept note. | Run or imported by the note tools |
+| `run_golden_evals.py` | Run frozen golden regression evals against handoff schemas and multi-agent invariants. | Run or imported by the note tools |
 | `run_html_deck_sync.ps1` | Poll Google Drive + Google Docs metadata for paired HTML decks and run watch_html_deck_sync.py. | Run in PowerShell |
 | `run_pdf_library_watch.ps1` | Live Google Drive PDF Library Watcher runner (multi-account via bare PowerShell gdrive CLI). | Run in PowerShell |
 | `scaffold_engine.py` | scripts/scaffold_engine.py Automated Query Subfolder Creator & Real-Time Directory Watcher | Run or imported by the note tools |
@@ -260,6 +262,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `test_watch_architecture.py` | Tests for watch_architecture.py. Run: python engine/scripts/test_watch_architecture.py | Run after changing the script it tests |
 | `test_watch_documentation.py` | Test of watch_documentation.py: file descriptions and the Drive listing. | Run after changing the script it tests |
 | `universal_note_builder.py` | Layer 2 — Composable Block-Based 9-Section Universal Note Builder. | Run or imported by the note tools |
+| `validate_handoff.py` | Validate multi-agent handoff JSON payloads against multi_agent/schemas/*.schema.json. | Run or imported by the note tools |
 | `vectorize_book_images.py` | scripts/vectorize_book_images.py Extracts and converts all images from '[BEST] UML Diagramming.pdf' into Scalable Vector Graphics (.svg) files organized by chapter. Uses visioncortex VTracer engine for high-fidelity vect | Run or imported by the note tools |
 | `watch_agent_activity.py` | Watch what every AI agent changes in this repository and tell the other agents. | Starts with start_watchers.ps1 and keeps running |
 | `watch_architecture.py` | Keeps the architecture pictures and the README in step with the project. | Starts with start_watchers.ps1 and keeps running |
@@ -282,6 +285,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 
 | File | Purpose | Use case |
 |---|---|---|
+| `add_source_link.cpython-314.pyc` | File: Add source link.cpython 314 | Kept with this topic |
 | `alex_xu_diagrams.cpython-314.pyc` | File: Alex xu diagrams.cpython 314 | Kept with this topic |
 | `alex_xu_patterns.cpython-314.pyc` | File: Alex xu patterns.cpython 314 | Kept with this topic |
 | `audit_rendering.cpython-314.pyc` | File: Audit rendering.cpython 314 | Kept with this topic |
@@ -293,6 +297,7 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `extract_chapters.cpython-314.pyc` | File: Extract chapters.cpython 314 | Kept with this topic |
 | `extract_highres_book_images.cpython-314.pyc` | File: Extract highres book images.cpython 314 | Kept with this topic |
 | `extract_md_visuals.cpython-314.pyc` | File: Extract md visuals.cpython 314 | Kept with this topic |
+| `extract_source_text.cpython-314.pyc` | File: Extract source text.cpython 314 | Kept with this topic |
 | `generate_chapter_markdowns.cpython-314.pyc` | File: Generate chapter markdowns.cpython 314 | Kept with this topic |
 | `generate_deep_patterns_catalog.cpython-314.pyc` | File: Generate deep patterns catalog.cpython 314 | Kept with this topic |
 | `generate_graphical_patterns_catalog.cpython-314.pyc` | File: Generate graphical patterns catalog.cpython 314 | Kept with this topic |
@@ -310,14 +315,21 @@ Scripts that are not tied to one series of notes, and the watchers.
 | `route_books.cpython-314.pyc` | File: Route books.cpython 314 | Kept with this topic |
 | `rules_checklist.cpython-314.pyc` | File: Rules checklist.cpython 314 | Kept with this topic |
 | `scaffold_engine.cpython-314.pyc` | File: Scaffold engine.cpython 314 | Kept with this topic |
+| `search_sources.cpython-314.pyc` | File: Search sources.cpython 314 | Kept with this topic |
 | `source_index.cpython-314.pyc` | File: Source index.cpython 314 | Kept with this topic |
 | `subject.cpython-314.pyc` | File: Subject.cpython 314 | Kept with this topic |
 | `suggest_commit_msg.cpython-314.pyc` | File: Suggest commit msg.cpython 314 | Kept with this topic |
 | `sync_book_note_coverage.cpython-314.pyc` | File: Sync book note coverage.cpython 314 | Kept with this topic |
 | `sync_chatlog_drive.cpython-314.pyc` | File: Sync chatlog drive.cpython 314 | Kept with this topic |
+| `test_add_source_link.cpython-314.pyc` | File: Test add source link.cpython 314 | Kept with this topic |
+| `test_extract_source_text.cpython-314.pyc` | File: Test extract source text.cpython 314 | Kept with this topic |
 | `test_note_learning.cpython-314.pyc` | File: Test note learning.cpython 314 | Kept with this topic |
+| `test_search_sources.cpython-314.pyc` | File: Test search sources.cpython 314 | Kept with this topic |
+| `test_watch_architecture.cpython-314.pyc` | File: Test watch architecture.cpython 314 | Kept with this topic |
+| `test_watch_documentation.cpython-314.pyc` | File: Test watch documentation.cpython 314 | Kept with this topic |
 | `vectorize_book_images.cpython-314.pyc` | File: Vectorize book images.cpython 314 | Kept with this topic |
 | `watch_agent_activity.cpython-314.pyc` | File: Watch agent activity.cpython 314 | Kept with this topic |
+| `watch_architecture.cpython-314.pyc` | File: Watch architecture.cpython 314 | Kept with this topic |
 | `watch_books_inbox.cpython-314.pyc` | File: Watch books inbox.cpython 314 | Kept with this topic |
 | `watch_chatlog.cpython-314.pyc` | File: Watch chatlog.cpython 314 | Kept with this topic |
 | `watch_diagram_overlap.cpython-314.pyc` | File: Watch diagram overlap.cpython 314 | Kept with this topic |

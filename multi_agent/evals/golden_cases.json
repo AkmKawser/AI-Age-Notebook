@@ -1,0 +1,157 @@
+{
+  "version": "1.0",
+  "description": "Frozen regression evaluation suite covering valid handoffs, historical failure modes, and model routing invariants.",
+  "cases": [
+    {
+      "id": "EVAL-01",
+      "name": "Valid Research Bundle (Agent 02 -> 03)",
+      "kind": "schema",
+      "schema": "research_bundle",
+      "expect_pass": true,
+      "payload": {
+        "trace_id": "tr-eval-001",
+        "topic_code": "AF 0.6",
+        "title": "0.6 Request-Response Lifecycle & APIs",
+        "source_mode": "FULL_HYBRID",
+        "source_files": ["sources/flask-web-dev.md"],
+        "key_concepts": ["HTTP request parsing", "Middleware chain", "Router dispatch", "Response serialization"],
+        "citations": ["[1] MDN HTTP Overview https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"],
+        "source_coverage_pct": 96
+      }
+    },
+    {
+      "id": "EVAL-02",
+      "name": "Reject Research Bundle missing trace_id and citations",
+      "kind": "schema",
+      "schema": "research_bundle",
+      "expect_pass": false,
+      "payload": {
+        "topic_code": "AF 0.6",
+        "title": "0.6 Request-Response Lifecycle & APIs",
+        "source_mode": "FULL_HYBRID",
+        "source_files": [],
+        "key_concepts": ["Routing"]
+      }
+    },
+    {
+      "id": "EVAL-03",
+      "name": "Valid Note Draft with all 9 cognitive steps (0..8)",
+      "kind": "schema",
+      "schema": "note_draft",
+      "expect_pass": true,
+      "payload": {
+        "trace_id": "tr-eval-003",
+        "topic_code": "AF 0.6",
+        "title": "0.6 Request-Response Lifecycle & APIs",
+        "note_type": "Concept + Comparison",
+        "docx_path": "scratch/af_0_6.docx",
+        "steps_present": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "inline_source_tags_count": 6,
+        "has_runnable_example": true
+      }
+    },
+    {
+      "id": "EVAL-04",
+      "name": "Reject retired Note Type 'Case Study' (Rule 182)",
+      "kind": "schema",
+      "schema": "note_draft",
+      "expect_pass": false,
+      "payload": {
+        "trace_id": "tr-eval-004",
+        "topic_code": "AF 0.6",
+        "title": "0.6 Request-Response Lifecycle & APIs",
+        "note_type": "Case Study",
+        "docx_path": "scratch/af_0_6.docx",
+        "steps_present": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "inline_source_tags_count": 4
+      }
+    },
+    {
+      "id": "EVAL-05",
+      "name": "Valid Audit Report (PASS)",
+      "kind": "schema",
+      "schema": "audit_report",
+      "expect_pass": true,
+      "payload": {
+        "trace_id": "tr-eval-005",
+        "topic_code": "AF 0.6",
+        "verdict": "PASS",
+        "fresher_cold_read_pass": true,
+        "fresher_summary": "All terms explained clearly with runnable examples.",
+        "unexplained_terms_found": [],
+        "repetition_or_count_issues": [],
+        "section5_real_code": true,
+        "html_deck_bbox_pass": true,
+        "std_hash": "STD-3458fef4",
+        "checked_count": 1,
+        "issues": []
+      }
+    },
+    {
+      "id": "EVAL-06",
+      "name": "Reject Audit Report with invalid verdict string",
+      "kind": "schema",
+      "schema": "audit_report",
+      "expect_pass": false,
+      "payload": {
+        "trace_id": "tr-eval-006",
+        "topic_code": "AF 0.6",
+        "verdict": "MAYBE",
+        "fresher_cold_read_pass": false,
+        "unexplained_terms_found": ["WSGI"],
+        "repetition_or_count_issues": [],
+        "section5_real_code": false,
+        "std_hash": "STD-3458fef4",
+        "issues": ["Unexplained acronym: WSGI"]
+      }
+    },
+    {
+      "id": "EVAL-07",
+      "name": "Valid Publish Receipt (Agent 06 -> Orchestrator)",
+      "kind": "schema",
+      "schema": "publish_receipt",
+      "expect_pass": true,
+      "payload": {
+        "trace_id": "tr-eval-007",
+        "topic_code": "AF 0.6",
+        "status": "PUBLISHED",
+        "doc_id": "1UjZiMkQUyjtFwGKkx1C8tMg89ZGkeDP-x6KZeebnkd0",
+        "drive_html_id": "1l9B0EekhxhhzAyS0wtRal-wbsXeYtJQl",
+        "sheet_ranges_updated": ["Outline!A202:U202"],
+        "note_sources_db_updated": true,
+        "master_sheet_audit_pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "EVAL-08",
+      "name": "Reject Publish Receipt missing note_sources_db_updated (Rule 167)",
+      "kind": "schema",
+      "schema": "publish_receipt",
+      "expect_pass": false,
+      "payload": {
+        "trace_id": "tr-eval-008",
+        "topic_code": "AF 0.6",
+        "status": "PUBLISHED",
+        "doc_id": "1UjZiMkQUyjtFwGKkx1C8tMg89ZGkeDP-x6KZeebnkd0",
+        "drive_html_id": "1l9B0EekhxhhzAyS0wtRal-wbsXeYtJQl",
+        "sheet_ranges_updated": ["Outline!A202:U202"],
+        "issues": []
+      }
+    },
+    {
+      "id": "EVAL-09",
+      "name": "Model Routing Tiering Configured Correctly",
+      "kind": "config_routing",
+      "expect_pass": true,
+      "expected_tiers": {
+        "orchestrator": "balanced",
+        "research-source": "fast",
+        "content-writer": "reasoning",
+        "visual-deck-builder": "reasoning",
+        "rules-auditor": "reasoning",
+        "cloud-publisher": "fast"
+      }
+    }
+  ]
+}

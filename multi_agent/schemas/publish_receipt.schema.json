@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "publish_receipt.schema.json",
+  "title": "Agent 06 -> Orchestrator Publish Receipt",
+  "type": "object",
+  "required": [
+    "trace_id",
+    "topic_code",
+    "status",
+    "doc_id",
+    "drive_html_id",
+    "sheet_ranges_updated",
+    "note_sources_db_updated",
+    "issues"
+  ],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 4 },
+    "topic_code": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["PUBLISHED", "FAILED"] },
+    "doc_id": { "type": "string", "minLength": 10 },
+    "drive_html_id": { "type": "string", "minLength": 10 },
+    "sheet_ranges_updated": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "note_sources_db_updated": { "type": "boolean" },
+    "master_sheet_audit_pass": { "type": "boolean" },
+    "issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
