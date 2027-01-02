@@ -1245,6 +1245,7 @@ class WatcherControlApp:
         self._build_header()
         self._build_toolbar()
         self._build_main_panes()
+        self._select_panel(PDF_WATCHER_SCRIPT)
         self._build_footer()
 
         self._log_console("Mission Control ready (12-hour AM/PM clock). Every watcher card shows a wrapped multi-line status bar + full item-by-item detail table.\n")
@@ -2025,6 +2026,7 @@ class WatcherControlApp:
     # ── Task Filter & Fix Helpers ──────────────────────────────────────────
     def focus_watcher_tasks(self, watcher_title: str) -> None:
         self.task_filter.set(watcher_title)
+        self._select_panel("audit")
         self.nb.select(0)
         self._render_task_tables()
 
@@ -2136,6 +2138,13 @@ class WatcherControlApp:
 
         pend_cnt = sum(1 for t in tasks if str(t.get("status", "")).upper() == "PENDING")
         self.pt_hdr_var.set(f"{pend_cnt} Pending · {len(tasks)} Total")
+        self._update_nav_badge(
+            "pending_tasks",
+            "#EF4444" if pend_cnt > 0 else "#10B981",
+            f"{pend_cnt}" if pend_cnt > 0 else "✓",
+            "#991B1B" if pend_cnt > 0 else "#065F46",
+            "#FFFFFF",
+        )
 
         headers = [("#", 4, "center"), ("Title", 28, "w"), ("Reason", 48, "w"), ("Added On", 18, "center"), ("Status", 9, "center"), ("Copy", 8, "center")]
         for col, (htxt, minw, anc) in enumerate(headers):
@@ -2657,6 +2666,7 @@ class WatcherControlApp:
 
     def _run_cmd_async(self, watcher_title: str, label: str, cmd: list[str], switch_to_console: bool = True) -> None:
         if switch_to_console:
+            self._select_panel("audit")
             self.nb.select(2)
         self.action_var.set(f"Scanning: {label}…")
         stamp = _now_12h_time()
@@ -2981,8 +2991,10 @@ class WatcherControlApp:
         pc = counts.get(PDF_WATCHER_TITLE, {"done": 0, "pending": 0})
         if pc["pending"] > 0:
             self.pdf_pill.configure(text=f"⚠ {pc['pending']} pending · ✓ {pc['done']}", bg="#FEF3C7", fg="#92400E")
+            self._update_nav_badge(PDF_WATCHER_SCRIPT, "#10B981" if running.get(PDF_WATCHER_SCRIPT) else "#64748B", str(pc["pending"]), "#D97706", "#FFFFFF")
         else:
             self.pdf_pill.configure(text=f"✓ {pc['done']} done", bg="#ECFDF5", fg="#065F46")
+            self._update_nav_badge(PDF_WATCHER_SCRIPT, "#10B981" if running.get(PDF_WATCHER_SCRIPT) else "#64748B", str(pdf_details.get("count", 0)))
 
         job_summary_rows: list[tuple[str, tuple]] = [
             (
@@ -3003,8 +3015,10 @@ class WatcherControlApp:
             c_info = counts.get(title, {"done": 0, "pending": 0})
             if c_info["pending"] > 0:
                 w["pill"].configure(text=f"⚠ {c_info['pending']} pending · ✓ {c_info['done']}", bg="#FEF3C7", fg="#92400E")
+                self._update_nav_badge(script, "#10B981" if running.get(script) else "#64748B", str(c_info["pending"]), "#D97706", "#FFFFFF")
             else:
                 w["pill"].configure(text=f"✓ {c_info['done']} done", bg="#ECFDF5", fg="#065F46")
+                self._update_nav_badge(script, "#10B981" if running.get(script) else "#64748B", "✓")
 
             scan_ok = bool(pids)
             job_ok = scan_ok and (c_info["pending"] == 0)
