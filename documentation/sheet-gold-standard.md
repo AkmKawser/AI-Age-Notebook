@@ -33,11 +33,11 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 | `E` | `Status` | Core | Dropdown: `Planned`, `In Progress`, `Written` |
 | `F` | `Added On` | Core | 12-hour `AM/PM` format (`dd/mm/yyyy hh:mm AM/PM`) |
 | `G` | `Doc Sync` | Core | `Synced` / `Needs Update` / `—` |
-| `H` | `Slide Sync` | Core | `Synced` / `Needs Update` / `—` |
-| `I` | `GitHub Repos / Notes` | Resources | Curated GitHub links |
-| `J` | `Docs / Articles` | Resources | Official docs & engineering articles |
-| `K` | `Videos / Books` | Resources | Books & video links |
-| `L` | `📌 User URLs (Must-Use)` | Resources | Topic-specific URLs pasted by the user (auto-read & extracted by agents before writing that note — Rule 129) |
+| `H` | `📌 User URLs (Must-Use)` | Core | Topic-specific URLs pasted by the user (auto-read & extracted by agents before writing that note — Rule 129) |
+| `I` | `Slide Sync` | Core | `Synced` / `Needs Update` / `—` |
+| `J` | `GitHub Repos / Notes` | Resources | Curated GitHub links |
+| `K` | `Docs / Articles` | Resources | Official docs & engineering articles |
+| `L` | `Videos / Books` | Resources | Books & video links |
 | `M` | `Ref # ▼` | Teal Switcher | Dropdown (`1..N`) selecting which source to display in `N:T` |
 | `N` | `Source Name` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
 | `O` | `Source Type` | Teal Switcher | Formula lookup from `_NoteSourcesDB` |
