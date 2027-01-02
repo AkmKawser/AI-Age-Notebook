@@ -1,8 +1,10 @@
-# Google Sheet Gold Standard (Rule 178)
+# Google Sheet Gold Standard (Rules 173, 177, 178, 179, 180, 181)
 
-**Canonical Reference Sheet:** `Artificial Intelligence Index 2027` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`)
+**Canonical Reference Sheets (1:1 Identical Visual Standard):**
+- `Developing Index 2027` (`1WRKi36BDtSlXAqlbvV6cUzS-TiaJQOXEUCNhyeh2BU0`)
+- `Artificial Intelligence Index 2027` (`1uT0dggweXPYVQ0SkoLJtqhGOrgRGnbVx7dJYEOVa6YM`)
 
-Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`, or any future domain) **MUST** follow this exact tab structure, column layout, color palette, typography, and formatting standard.
+Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`, `Development`, or any future domain) **MUST** follow this exact 3-tab structure, 3-layer visual hierarchy, column order, color palette, typography, and formatting standard.
 
 ---
 
@@ -12,17 +14,30 @@ Every new subject Master Sheet created in this repository (e.g., `Coding`, `AI`,
 
 | # | Tab Name | Visibility | Frozen Panes | Purpose |
 |---|---|---|---|---|
-| 1 | **`1. Outline`** | **Visible** | Row `1` + Cols `A–B` | Primary topic outline, Doc/HTML deck links, status, resources, and Teal Source Switcher (`M:T`). |
+| 1 | **`Outline`** | **Visible** | Row `1` + Cols `A–B` | Primary 3-layer topic outline, `Source Mode` (Col `C`), Doc/HTML deck links, status, resources, and Teal Source Switcher. |
 | 2 | **`Source Links`** | **Visible** | Row `1` | Master registry of all user-provided books, courses, docs, and links (Google Drive URLs only — Rule 176). |
-| 3 | **`_NoteSourcesDB`** | **Hidden (`hidden: true`)** | Row `1` | Normalized backing table powering the clickable `Ref # ▼` Teal Source Switcher (`M:T`) and `PDF Book Library Watcher`. **Always kept hidden** so the tab bar stays clean. |
+| 3 | **`_NoteSourcesDB`** | **Hidden (`hidden: true`)** | Row `1` | Normalized backing table powering the clickable `Ref # ▼` Teal Source Switcher and `PDF Book Library Watcher`. **Always kept hidden** so the tab bar stays clean. |
 
 ---
 
-## 2. Tab 1 — `1. Outline` Exact Columns & Styling (`A:T`)
+## 2. Tab 1 — `Outline` Exact 3-Layer Visual Standard (`Developing Index 2027` Style)
 
 ### Header Row (Row 1 · Frozen)
-- **Cols `A:L` (Core Outline & Resources):** Background `#0E1729` (Dark Navy) · Font `Arial 9pt Bold` · Text `#FFFFFF` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`
-- **Cols `M:T` (Teal Source Switcher):** Background `#0E756E` (Teal) · Font `Arial 9pt Bold` · Text `#FFFFFF` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`
+- **Core + Resources Header (`Cols A:M`):** Background `#000000` (Pure Black) · Font `Arial 18pt Bold` · Text `#FFFFFF` · `horizontalAlignment = CENTER` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`.
+- **Teal Source Switcher Header (`Cols N:U`):** Background `#0E756E` (Teal) · Font `Arial 12pt Bold` · Text `#FFFFFF` · `horizontalAlignment = CENTER` · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP`.
+
+### 3-Layer Row Styling Rules (Mandatory for ALL Future Sheets)
+- **Layer 1 — Root Domain Banner:** **Col `A`:** Magenta `#FF00FF` fill, `Arial 15pt Bold`, Black `#000000` text, **ALL CAPS (Rule 180)**, zero topic counts, zero `▸` prefixes · **Cols `B:U`:** Dark Gray `#434343` fill · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP` · Tall & prominent via `autoResizeDimensions`.
+- **Layer 2 — Sub-Section Banner (when present):** **Cols `A:U`:** Bright Green `#00FF00` fill, `Arial 12pt Bold`, Black `#000000` text, **ALL CAPS (Rule 180)** · `verticalAlignment = MIDDLE` · `wrapStrategy = WRAP` · Tall & prominent via `autoResizeDimensions`.
+- **Layer 3 — Child Topic Rows:**
+  - **Cols `A:B`:** Bright Yellow `#FFFF00` fill (`Arial 9pt`, `Col A` **ALWAYS BLANK** per Rule 179 unless the user explicitly writes there; `Col B` uses native `Ctrl+K` `textFormatRuns.link.uri` clickable links + `hyperlinkDisplayType = LINKED`).
+  - **Cols `C:M`:** Clean White `#FFFFFF` fill (`Arial 9pt`, `verticalAlignment = MIDDLE`, `wrapStrategy = WRAP`).
+  - **Cols `N:U` (Teal Source Switcher):** Clean White `#FFFFFF` fill, `wrapStrategy = CLIP` (so verbose `What Was Used` text never stretches row height).
+- **Symmetric Row Spacing (Rule 173):** Always set `verticalAlignment = MIDDLE` across every row and run Google Sheets' native `autoResizeDimensions` so top & bottom breathing space is equal for 1-line, 2-line, and 3-line cells.
+- **Uniform Borders:** Thin `#C7CCD6` borders across the entire table.
+- **Dropdown Color Coding:**
+  - **`Source Mode` (ALWAYS Col `C`, directly after `Sub-Sub-Topic` — Rule 181):** `User Sources + Organizer [B+C+U+R]` (`#E0E7FF`/`#3730A3`), `Full Hybrid [B+C+U+W+R]` (`#CCFBF1`/`#115E59`), `Strict Source-Only [B+C+U]` (`#FEF3C7`/`#92400E`), `Web + User URLs [U+W+R]` (`#E0F2FE`/`#075985`), `Book + Reasoning [B+R]` (`#F3E8FF`/`#6B21A8`).
+  - **`Doc Sync` & `Slide Sync`:** `Synced` → Emerald Mint (`#A7F3D0`/`#064E3B`), `Needs Update` → Light Red (`#FECACA`/`#991B1B`), `Pending` → Light Orange (`#FED7AA`/`#9A3412`), `—` → Soft Slate (`#F1F5F9`/`#64748B`).
 
 | Col | Header | Group | Notes |
 |---|---|---|---|

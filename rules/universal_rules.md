@@ -2375,15 +2375,15 @@ _Dedicated standard for all animated Google Slides presentations across every su
   - Pass `--fix` to auto-heal any detected banner bleed, `wrap_off`, or `valign != top` drift immediately. Do **not** report completion until `audit_sheet_formatting.py` reports **`0 issue(s) found`**.
 
 
-### Rule 178: Canonical Google Sheet Tab Count & Formatting Standard (Mandatory, All New Sheets, added 2027-01-02)
+### Rule 178: Canonical Google Sheet Tab Count & Formatting Standard (Mandatory, All New Sheets, updated 2027-01-02)
 
-- **Directive (Gold Standard = Current `Artificial Intelligence Index 2027` Format):** Every new Google Sheet created for any subject MUST follow [`documentation/sheet-gold-standard.md`](../documentation/sheet-gold-standard.md) verbatim:
+- **Directive (Gold Standard = `Developing Index 2027` 1:1 Format — Identical Across `Developing Index 2027`, `Artificial Intelligence Index 2027`, `Coding`, and ALL Future Sheets):** Every new Google Sheet created for any subject MUST follow [`documentation/sheet-gold-standard.md`](../documentation/sheet-gold-standard.md) verbatim:
   1. **Exact Tab Count — 3 Tabs Total (2 Visible + 1 Hidden, ZERO `Dashboard` & ZERO `Standards Changelog` Tabs):**
-     - **`1. Outline`** *(Visible · Frozen Row 1 + Cols `A–B` · `A:L` Core `#0E1729` Navy header with `📌 User URLs (Must-Use)` positioned directly left of `Slide Sync` for topic-specific URLs auto-read under Rule 129 + `M:T` Teal Source Switcher `#0E756E` header · `▸` Section Banners `#0E1729` fill with `#FBD34D` Gold `10pt Bold` text · Topic rows `Arial 9pt | v=top | wrap=ON`)*
+     - **`Outline`** *(Visible · Frozen Row 1 + Cols `A–B` · Row 1 Header: Core `#000000` Black `Arial 18pt Bold` white + Teal Source Switcher `#0E756E` `Arial 12pt Bold` white · Layer-1 Root Banners: Col `A` Magenta `#FF00FF` `Arial 15pt Bold` ALL CAPS + Cols `B:U` Dark Gray `#434343` · Layer-2 Sub-Section Banners: Green `#00FF00` `Arial 12pt Bold` ALL CAPS · Layer-3 Child Rows: Cols `A:B` Yellow `#FFFF00` `Arial 9pt` with `Col A` blank per Rule 179 + Cols `C:U` White `#FFFFFF` · `Source Mode` ALWAYS at Col `C` per Rule 181 · `Doc Sync`/`Slide Sync` Emerald/Light-Red/Light-Orange/Slate colors · Native `Ctrl+K` `textFormatRuns.link.uri` clickable links + `hyperlinkDisplayType = LINKED` · `verticalAlignment = MIDDLE` + `autoResizeDimensions` per Rule 173)*
      - **`Source Links`** *(Visible · Frozen Row 1 · `A:H` `#91400D` Brown header · Data rows `Arial 10pt`, bold Col `B`, `v=top | wrap=ON` · Google Drive URLs only per Rule 176)*
-     - **`_NoteSourcesDB`** *(Hidden `hidden: true` · Frozen Row 1 · `A:L` `#334054` Slate header · `Arial 10pt | v=top | wrap=ON` — powers `M:T` Source Switcher formulas and `PDF Book Library Watcher`; keep hidden so the tab bar stays clean)*
+     - **`_NoteSourcesDB`** *(Hidden `hidden: true` · Frozen Row 1 · `A:L` `#334054` Slate header · `Arial 10pt | v=top | wrap=ON` — powers Teal Source Switcher formulas and `PDF Book Library Watcher`; keep hidden so the tab bar stays clean)*
   2. **No `Dashboard` or `Standards Changelog` Tabs in Google Sheets:** All live dashboards, rules, and standards documentation live in **Notebook Watcher Control** (`apps/watcher_gui/watcher_control_gui.py`) and **Multi-Agent Architecture and Rules Hub** (`apps/docs_gui/docs_hub_gui.py`).
-  3. **Row Heights & Format Gate:** Apply Rule 173 compact row heights and verify **`0 issue(s) found`** with `engine/scripts/audit_sheet_formatting.py` (Rule 177) before reporting any new sheet or row edit complete.
+  3. **Row Heights & Format Gate:** Apply Rule 173 symmetric `MIDDLE` alignment + `autoResizeDimensions` and verify **`0 issue(s) found`** with `engine/scripts/audit_sheet_formatting.py` (Rule 177) before reporting any new sheet or row edit complete.
 
 
 ### Rule 179: Keep Column `A` Blank on Child Topic Rows (Mandatory, All Master Sheets, added 2027-01-02)
